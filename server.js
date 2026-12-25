@@ -1,4 +1,8 @@
-const app = require('./backend/server');
+const express = require('express');
+const backendApp = require('./backend/server');
+
+const app = express();
+app.use(backendApp);
 
 if (require.main === module) {
   const PORT = process.env.PORT || 5000;
