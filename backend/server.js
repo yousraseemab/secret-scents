@@ -28,12 +28,12 @@ app.get('/api/products', async (req, res, next) => {
     const conditions = [];
     const values = [];
 
-    if (search) {
-      values.push(`%${search}%`);
+    if (search && search.trim()) {
+      values.push(`%${search.trim()}%`);
       conditions.push(`p.name ILIKE $${values.length}`);
     }
-    if (category) {
-      values.push(category);
+    if (category && category.trim() && category.trim().toLowerCase() !== 'all') {
+      values.push(category.trim());
       conditions.push(`c.name = $${values.length}`);
     }
     if (featured === 'true') {
