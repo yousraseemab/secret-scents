@@ -1,0 +1,249 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  --black: #111111;
+  --gold: #c9a24b;
+  --gold-light: #e6c87a;
+  --cream: #faf6ef;
+  --muted: #6f6a61;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--cream);
+  color: var(--black);
+}
+
+h1, h2, h3, .brand-font {
+  font-family: 'Playfair Display', serif;
+}
+
+.navbar-luxury {
+  background: rgba(17, 17, 17, 0.96);
+  padding: 16px 0;
+}
+
+.navbar-luxury .navbar-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  letter-spacing: 2px;
+  color: #ffffff;
+}
+
+.navbar-luxury .navbar-brand span {
+  color: var(--gold);
+}
+
+.navbar-luxury .nav-link {
+  color: #e9e2d4;
+  margin-left: 18px;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+}
+
+.navbar-luxury .nav-link:hover {
+  color: var(--gold-light);
+}
+
+.hero {
+  min-height: 88vh;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(rgba(10, 10, 10, 0.45), rgba(10, 10, 10, 0.62)),
+    url('images/hero.jpg') center/cover;
+  color: #ffffff;
+  text-align: center;
+}
+
+.hero .small-title {
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  font-size: 14px;
+}
+
+.hero h1 {
+  font-size: clamp(44px, 7vw, 84px);
+  font-weight: 700;
+  line-height: 1.05;
+  margin: 18px 0;
+}
+
+.hero p {
+  max-width: 640px;
+  margin: 0 auto 30px;
+  color: #efe8da;
+  font-size: 18px;
+}
+
+.btn-gold {
+  background: var(--gold);
+  color: #111111;
+  border: none;
+  padding: 13px 34px;
+  border-radius: 999px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.btn-gold:hover {
+  background: var(--gold-light);
+  color: #111111;
+}
+
+.btn-outline-cream {
+  border: 1px solid #ffffff;
+  color: #ffffff;
+  padding: 13px 34px;
+  border-radius: 999px;
+  font-weight: 600;
+  margin-left: 10px;
+}
+
+.btn-outline-cream:hover {
+  background: #ffffff;
+  color: #111111;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 14px;
+  font-size: clamp(32px, 4vw, 46px);
+}
+
+.section-subtitle {
+  text-align: center;
+  color: var(--muted);
+  max-width: 620px;
+  margin: 0 auto 44px;
+}
+
+.product-card {
+  background: #ffffff;
+  border: 1px solid #eee3cf;
+  border-radius: 20px;
+  overflow: hidden;
+  height: 100%;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 44px rgba(90, 70, 25, 0.16);
+}
+
+.product-visual {
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 30% 20%, #3a3122, #141210 68%);
+  color: var(--gold-light);
+  font-family: 'Playfair Display', serif;
+  font-size: 74px;
+  overflow: hidden;
+}
+
+.product-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.product-card:hover .product-visual img {
+  transform: scale(1.05);
+}
+
+.product-body {
+  padding: 22px;
+}
+
+.product-category {
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.product-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  margin: 6px 0;
+}
+
+.product-notes {
+  color: var(--muted);
+  font-size: 14px;
+  min-height: 42px;
+}
+
+.product-price {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.story-section {
+  background: #141210;
+  color: #f3ecdd;
+}
+
+.story-section p {
+  color: #d8cfba;
+  line-height: 1.8;
+}
+
+.footer-luxury {
+  background: #0d0d0d;
+  color: #cfc6b2;
+  padding: 54px 0 28px;
+}
+
+.footer-luxury h4 {
+  color: #ffffff;
+  font-family: 'Playfair Display', serif;
+}
+
+.footer-luxury a {
+  color: #cfc6b2;
+  text-decoration: none;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.footer-luxury a:hover {
+  color: var(--gold-light);
+}
+
+.page-hero {
+  background: #141210;
+  color: #ffffff;
+  padding: 76px 0 58px;
+  text-align: center;
+}
+
+.page-hero p {
+  color: #d8cfba;
+}
+
+.card-soft {
+  background: #ffffff;
+  border: 1px solid #eee3cf;
+  border-radius: 20px;
+  padding: 28px;
+}
+
+.stat-card {
+  background: #141210;
+  color: #ffffff;
+  border-radius: 20px;
+  padding: 26px;
+}
+
+.stat-card .stat-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 40px;
+  color: var(--gold-light);
+}

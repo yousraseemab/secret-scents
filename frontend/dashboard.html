@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Secret Scents</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-luxury sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">SECRET <span>SCENTS</span></a>
+      <button class="navbar-toggler navbar-dark" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <div class="navbar-nav ms-auto">
+          <a class="nav-link" href="index.html">Home</a>
+          <a class="nav-link" href="shop.html">Shop</a>
+          <a class="nav-link" href="checkout.html">Cart (<span class="cart-count">0</span>)</a>
+          <a class="nav-link" href="dashboard.html">Dashboard</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-hero">
+    <div class="container">
+      <h1 class="display-4">Admin Dashboard</h1>
+      <p>Manage perfumes, stock and customer orders.</p>
+    </div>
+  </header>
+
+  <section class="py-5">
+    <div class="container">
+      <div id="dashboardMessage"></div>
+
+      <div class="row g-4 mb-5">
+        <div class="col-md-3"><div class="stat-card"><div>Total Products</div><div class="stat-number" id="statProducts">0</div></div></div>
+        <div class="col-md-3"><div class="stat-card"><div>Total Orders</div><div class="stat-number" id="statOrders">0</div></div></div>
+        <div class="col-md-3"><div class="stat-card"><div>Total Revenue</div><div class="stat-number" id="statRevenue">Rs. 0</div></div></div>
+        <div class="col-md-3"><div class="stat-card"><div>Low Stock</div><div class="stat-number" id="statLowStock">0</div></div></div>
+      </div>
+
+      <div class="card-soft mb-5">
+        <h2 class="mb-4" id="productFormTitle">Add New Perfume</h2>
+        <form id="productForm">
+          <input type="hidden" id="productId">
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label class="form-label">Perfume Name</label>
+              <input type="text" id="pName" class="form-control" required>
+            </div>
+            <div class="col-md-2">
+              <label class="form-label">Price (Rs.)</label>
+              <input type="number" id="pPrice" class="form-control" min="0" required>
+            </div>
+            <div class="col-md-2">
+              <label class="form-label">Stock</label>
+              <input type="number" id="pStock" class="form-control" min="0" value="10" required>
+            </div>
+            <div class="col-md-2">
+              <label class="form-label">Size (ml)</label>
+              <input type="number" id="pSize" class="form-control" value="50">
+            </div>
+            <div class="col-md-2">
+              <label class="form-label">Category</label>
+              <select id="pCategory" class="form-select">
+                <option value="1">Men</option>
+                <option value="2">Women</option>
+                <option value="3">Unisex</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Fragrance Notes</label>
+              <input type="text" id="pNotes" class="form-control" placeholder="Oud, Amber, Musk">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Image Path</label>
+              <input type="text" id="pImage" class="form-control" placeholder="images/midnight-oud.jpg">
+            </div>
+            <div class="col-12">
+              <label class="form-label">Description</label>
+              <textarea id="pDescription" class="form-control" rows="2"></textarea>
+            </div>
+            <div class="col-12 d-flex align-items-center gap-3">
+              <div class="form-check">
+                <input type="checkbox" id="pFeatured" class="form-check-input">
+                <label class="form-check-label">Featured on Home Page</label>
+              </div>
+              <button type="submit" class="btn btn-gold">Save Perfume</button>
+              <button type="button" class="btn btn-outline-secondary" onclick="resetProductForm()">Clear</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="card-soft mb-5">
+        <h2 class="mb-4">Products</h2>
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <thead>
+              <tr><th>ID</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="productsTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card-soft">
+        <h2 class="mb-4">Customer Orders</h2>
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <thead>
+              <tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th>Action</th></tr>
+            </thead>
+            <tbody id="ordersTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer-luxury">
+    <div class="container">
+      <p class="text-center mb-0">© 2026 Secret Scents. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+  <script>
+    let allProducts = [];
+
+    function showDashboardMessage(type, text) {
+      document.getElementById('dashboardMessage').innerHTML =
+        `<div class="alert alert-${type} alert-dismissible fade show" role="alert">${text}
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>`;
+    }
+
+    async function loadStats() {
+      const response = await fetch('/api/dashboard/stats');
+      const result = await response.json();
+      document.getElementById('statProducts').textContent = result.data.totalProducts;
+      document.getElementById('statOrders').textContent = result.data.totalOrders;
+      document.getElementById('statRevenue').textContent = formatPrice(result.data.totalRevenue);
+      document.getElementById('statLowStock').textContent = result.data.lowStockProducts;
+    }
+
+    async function loadProducts() {
+      const response = await fetch('/api/products');
+      const result = await response.json();
+      allProducts = result.data;
+      document.getElementById('productsTable').innerHTML = allProducts.map((p) => `
+        <tr>
+          <td>${p.id}</td>
+          <td><strong>${p.name}</strong></td>
+          <td>${p.category_name || ''}</td>
+          <td>${formatPrice(p.price)}</td>
+          <td>${p.stock}</td>
+          <td>
+            <button class="btn btn-sm btn-outline-dark" onclick="editProduct(${p.id})">Edit</button>
+            <button class="btn btn-sm btn-outline-danger" onclick="deleteProduct(${p.id})">Delete</button>
+          </td>
+        </tr>`).join('');
+    }
+
+    async function loadOrders() {
+      const response = await fetch('/api/orders');
+      const result = await response.json();
+      const tbody = document.getElementById('ordersTable');
+      if (result.data.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="text-muted">No orders yet.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = result.data.map((order) => `
+        <tr>
+          <td>#${order.id}</td>
+          <td><strong>${order.customer_name}</strong><br><span class="text-muted">${order.customer_phone}</span></td>
+          <td>${order.items.map((i) => i.product_name + ' × ' + i.quantity).join('<br>')}</td>
+          <td>${formatPrice(order.total_amount)}</td>
+          <td>
+            <select class="form-select form-select-sm" onchange="updateOrderStatus(${order.id}, this.value)">
+              ${['pending','confirmed','delivered','cancelled'].map((s) =>
+                `<option value="${s}" ${order.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+            </select>
+          </td>
+          <td><button class="btn btn-sm btn-outline-danger" onclick="deleteOrder(${order.id})">Delete</button></td>
+        </tr>`).join('');
+    }
+
+    function resetProductForm() {
+      document.getElementById('productForm').reset();
+      document.getElementById('productId').value = '';
+      document.getElementById('productFormTitle').textContent = 'Add New Perfume';
+    }
+
+    function editProduct(id) {
+      const p = allProducts.find((item) => item.id === id);
+      if (!p) return;
+      document.getElementById('productId').value = p.id;
+      document.getElementById('pName').value = p.name;
+      document.getElementById('pPrice').value = p.price;
+      document.getElementById('pStock').value = p.stock;
+      document.getElementById('pSize').value = p.size_ml || 50;
+      document.getElementById('pCategory').value = p.category_id || 1;
+      document.getElementById('pNotes').value = p.fragrance_notes || '';
+      document.getElementById('pImage').value = p.image_url || '';
+      document.getElementById('pDescription').value = p.description || '';
+      document.getElementById('pFeatured').checked = p.is_featured;
+      document.getElementById('productFormTitle').textContent = 'Edit Perfume: ' + p.name;
+      window.scrollTo({ top: 300, behavior: 'smooth' });
+    }
+
+    async function deleteProduct(id) {
+      if (!confirm('Delete this perfume?')) return;
+      const response = await fetch('/api/products/' + id, { method: 'DELETE' });
+      const result = await response.json();
+      showDashboardMessage(result.success ? 'success' : 'danger', result.message || 'Done');
+      loadProducts();
+      loadStats();
+    }
+
+    async function updateOrderStatus(id, status) {
+      const response = await fetch('/api/orders/' + id + '/status', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status }),
+      });
+      const result = await response.json();
+      showDashboardMessage(result.success ? 'success' : 'danger', result.success ? 'Order status updated.' : result.message);
+      loadStats();
+    }
+
+    async function deleteOrder(id) {
+      if (!confirm('Delete this order?')) return;
+      const response = await fetch('/api/orders/' + id, { method: 'DELETE' });
+      const result = await response.json();
+      showDashboardMessage(result.success ? 'success' : 'danger', result.message || 'Done');
+      loadOrders();
+      loadStats();
+    }
+
+    document.getElementById('productForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const id = document.getElementById('productId').value;
+      const body = {
+        name: document.getElementById('pName').value.trim(),
+        price: Number(document.getElementById('pPrice').value),
+        stock: Number(document.getElementById('pStock').value),
+        size_ml: Number(document.getElementById('pSize').value),
+        category_id: Number(document.getElementById('pCategory').value),
+        fragrance_notes: document.getElementById('pNotes').value.trim(),
+        image_url: document.getElementById('pImage').value.trim(),
+        description: document.getElementById('pDescription').value.trim(),
+        is_featured: document.getElementById('pFeatured').checked,
+      };
+      const response = await fetch(id ? '/api/products/' + id : '/api/products', {
+        method: id ? 'PUT' : 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      const result = await response.json();
+      if (!result.success) {
+        showDashboardMessage('danger', result.message || 'Could not save perfume.');
+        return;
+      }
+      showDashboardMessage('success', id ? 'Perfume updated successfully.' : 'Perfume added successfully.');
+      resetProductForm();
+      loadProducts();
+      loadStats();
+    });
+
+    loadStats();
+    loadProducts();
+    loadOrders();
+  </script>
+</body>
+</html>
